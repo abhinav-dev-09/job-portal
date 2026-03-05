@@ -1,0 +1,177 @@
+.kerala-assistant-container {
+    position: fixed;
+    bottom: -30px;
+    right: -30px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    pointer-events: none;
+    transition: all 0.5s ease-in-out;
+}
+
+.kerala-assistant-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.kerala-assistant-container.hidden {
+    opacity: 0;
+    transform: translateY(500px);
+}
+
+.mascot-wrapper {
+    position: relative;
+    width: 220px;
+    height: 320px;
+    pointer-events: auto;
+    cursor: pointer;
+    animation: gentle-float 3s ease-in-out infinite;
+}
+
+.mascot-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+}
+
+/* Head movement animation */
+@keyframes gentle-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(1deg);
+    }
+}
+
+.mascot-wrapper:hover .mascot-image {
+    transform: scale(1.05);
+}
+
+/* Speech Bubble Styles */
+.speech-bubble {
+    background: var(--bg-soft);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: -15px;
+    /* Bring it closer to the mascot */
+    margin-right: 50px;
+    /* Pull it away from the screen edge */
+    max-width: 220px;
+    position: relative;
+    pointer-events: auto;
+    border: 1px solid var(--border);
+    animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1001;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 60px;
+    /* Aligned with the mascot's head center */
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: var(--bg-soft) transparent transparent;
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.dialogue-text {
+    font-family: 'Inter', 'ML-Nila', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.actions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+}
+
+/* Gender Selection Buttons */
+.gender-selection {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.gender-btn {
+    background: #f0f7ff;
+    border: 2px solid transparent;
+    color: #007bff;
+    padding: 8px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.gender-btn:hover {
+    background: #007bff;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .mascot-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+
+    .speech-bubble {
+        max-width: 200px;
+        font-size: 0.95rem;
+    }
+
+    .kerala-assistant-container {
+        bottom: 10px;
+        right: 10px;
+    }
+}

@@ -1,0 +1,8 @@
+/* Reset vite's default #root constraints so the dashboard layout fills the screen */
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
